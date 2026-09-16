@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jibesh Thapa | Student Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fb;
+      color: #202735;
+      line-height: 1.6;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.95);
+      border-bottom: 1px solid #e6e9ef;
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .logo { font-weight: 700; font-size: 20px; }
+    nav a {
+      text-decoration: none;
+      color: #4b5563;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+    nav a:hover { color: #2563eb; }
+
+    .hero {
+      min-height: 78vh;
+      padding: 90px 7%;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #eef4ff, #ffffff);
+    }
+    .hero-content { max-width: 760px; }
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    h1 span { color: #2563eb; }
+    .hero p {
+      max-width: 650px;
+      color: #5b6472;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+    .buttons a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 12px 19px;
+      border-radius: 9px;
+      margin-right: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .primary { background: #2563eb; color: white; }
+    .secondary { background: white; color: #2563eb; border: 1px solid #cbd5e1; }
+
+    section { padding: 75px 7%; }
+    .section-title { font-size: 30px; margin-bottom: 10px; }
+    .section-subtitle { color: #697386; margin-bottom: 30px; }
+
+    .about-grid, .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e7eaf0;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(30, 41, 59, .04);
+    }
+    .card h3 { margin-bottom: 10px; }
+    .card p { color: #626b79; }
+    .info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 20px;
+    }
+    .info div {
+      background: #f8fafc;
+      padding: 13px;
+      border-radius: 9px;
+    }
+    .info strong { display: block; font-size: 12px; color: #7b8492; margin-bottom: 2px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill {
+      background: #eef2ff;
+      color: #334155;
+      padding: 9px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .project {
+      border-left: 4px solid #2563eb;
+    }
+    .project small { color: #7b8492; }
+
+    .contact {
+      text-align: center;
+      background: #111827;
+      color: white;
+    }
+    .contact p { color: #cbd5e1; max-width: 600px; margin: 10px auto 25px; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0b1220;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 13px 5%; }
+      nav .links { display: none; }
+      .hero { padding: 70px 6%; min-height: 70vh; }
+      section { padding: 55px 6%; }
+      .about-grid, .cards { grid-template-columns: 1fr; }
+      .info { grid-template-columns: 1fr; }
+      .hero p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Jibesh Thapa</div>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="tag">Student Portfolio</div>
+      <h1>Hello, I'm <span>Jibesh.</span></h1>
+      <p>
+        I am an Integrated Business Management student at Dong-A University.
+        This portfolio introduces my academic background, interests, and the
+        skills I am developing during my university life.
+      </p>
+      <div class="buttons">
+        <a class="primary" href="#about">View Portfolio</a>
+        <a class="secondary" href="#contact">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">A little introduction about me.</p>
+
+    <div class="about-grid">
+      <div class="card">
+        <h3>Who I Am</h3>
+        <p>
+          My name is Jibesh Thapa. I am from Nepal and currently studying
+          Integrated Business Management at Dong-A University in Busan,
+          South Korea. I am interested in learning about business and
+          improving my communication and practical skills.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Student Information</h3>
+        <div class="info">
+          <div><strong>Name</strong>Jibesh Thapa</div>
+          <div><strong>Student ID</strong>2622777</div>
+          <div><strong>Major</strong>Integrated Business Management</div>
+          <div><strong>University</strong>Dong-A University</div>
+          <div><strong>Country</strong>Nepal</div>
+          <div><strong>Current City</strong>Busan, South Korea</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">My academic background and current studies.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Dong-A University</h3>
+        <small>Busan, South Korea · Current</small>
+        <p style="margin-top:10px;">
+          Studying Integrated Business Management and learning about
+          management, economics, business communication, and other areas
+          related to business.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>High School / +2</h3>
+        <small>Nepal · Completed</small>
+        <p style="margin-top:10px;">
+          Completed my +2 level education in Nepal before continuing my
+          university studies in South Korea.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills I'm Developing</h2>
+    <p class="section-subtitle">Some areas I am working on as a student.</p>
+
+    <div class="card">
+      <div class="skills">
+        <span class="skill">Business Communication</span>
+        <span class="skill">Teamwork</span>
+        <span class="skill">Presentation</span>
+        <span class="skill">Problem Solving</span>
+        <span class="skill">Time Management</span>
+        <span class="skill">Microsoft Office</span>
+        <span class="skill">Basic Programming</span>
+        <span class="skill">English</span>
+        <span class="skill">Korean - Beginner</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2 class="section-title">My Interests</h2>
+    <p class="section-subtitle">Things I enjoy outside my studies.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🎬 Watching Movies</h3>
+        <p>
+          I enjoy watching movies in my free time. It is one of my favorite
+          ways to relax after studying.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🎮 Playing Games</h3>
+        <p>
+          Gaming is another hobby I enjoy. I like playing games when I have
+          some free time and connecting with friends through them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>
+      Thank you for visiting my student portfolio. I am always interested in
+      learning new things, meeting new people, and improving my skills.
+    </p>
+    <a class="secondary" href="mailto:your-email@example.com">Email Me</a>
+  </section>
+
+  <footer>
+    © 2026 Jibesh Thapa · Student Portfolio
+  </footer>
+
+</body>
+</html>
