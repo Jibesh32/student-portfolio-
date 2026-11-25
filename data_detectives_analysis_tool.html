@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Detectives | Resource Analysis Workbench</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--cyan:#0891b2;--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,#14243a,#1e4772);color:#fff;padding:24px max(22px,calc((100% - 1450px)/2))}
+header .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a9c9ee;font-weight:700}
+header h1{margin:5px 0;font-size:26px}header p{margin:0;color:#d5e2f1}
+.wrap{max-width:1450px;margin:22px auto;padding:0 20px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button,.filelabel{border:0;border-radius:8px;padding:10px 14px;font-weight:650;cursor:pointer;background:var(--blue);color:white}
+button.secondary,.filelabel.secondary{background:#e8eef8;color:#243b5a}button.ghost{background:white;color:#334155;border:1px solid var(--line)}button.danger{background:#b91c1c}
+button:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{font:inherit;border:1px solid #cbd5e1;border-radius:7px;padding:9px;background:#fff;color:var(--ink);max-width:100%}
+input[type=file]{display:none}.status{color:var(--muted);font-size:12px;margin-left:auto}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{background:transparent;color:#526176;border-radius:8px 8px 0 0;padding:11px 15px;border-bottom:3px solid transparent}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);background:#eaf1ff}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;gap:14px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 7px #10233b08;min-width:0}
+.metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:25px;font-weight:750;margin-top:3px}
+.section-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:4px 0 12px}.section-title h2{font-size:17px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.grow{flex:1 1 220px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;max-height:590px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid #edf1f6;text-align:left;vertical-align:top}th{position:sticky;top:0;background:#edf3fa;color:#31445d;z-index:1}td.long{white-space:normal;min-width:260px;max-width:420px}
+.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#eef2ff;color:#3346a0;font-size:11px}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:650}
+canvas{width:100%;height:280px;display:block}.chartbox{min-height:300px}
+.note{background:#eff6ff;border-left:3px solid var(--blue);padding:10px 12px;border-radius:5px;color:#334155;font-size:12px}
+.warning{background:#fff7ed;border-left:3px solid #f59e0b;padding:10px 12px;border-radius:5px;color:#713f12;font-size:12px}
+table input,table select{min-width:100px;padding:5px;font-size:12px}
+.stat-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.hidden{display:none!important}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.status{width:100%;margin:0}}
+@media(max-width:520px){header h1{font-size:21px}.metrics{grid-template-columns:1fr 1fr}.wrap{padding:0 11px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Data Detectives · Reusable Analysis Tool</div><h1>Resource Allocation Analysis Workbench</h1><p>Upload, inspect, clean, analyse and export CSV data. Your original file is never changed.</p></header>
+<div class="wrap">
+ <div class="toolbar">
+  <label class="filelabel" for="csvFile">＋ Upload CSV</label><input id="csvFile" type="file" accept=".csv,text/csv">
+  <button class="secondary" id="loadSample">Load assignment original CSV (if selected)</button>
+  <button class="ghost" id="reset">Reset workspace</button>
+  <span class="status" id="status">No dataset loaded · Select a CSV file to begin</span>
+ </div>
+ <div class="tabs">
+  <button class="tab active" data-tab="overview">1. Overview</button><button class="tab" data-tab="records">2. Records</button><button class="tab" data-tab="quality">3. Data quality</button><button class="tab" data-tab="statistics">4. Statistics</button><button class="tab" data-tab="charts">5. Charts & outliers</button><button class="tab" data-tab="export">6. Export</button>
+ </div>
+ <section class="panel active" id="overview">
+  <div class="grid metrics">
+   <div class="card metric"><div class="label">Rows loaded</div><div class="value" id="mRows">—</div></div><div class="card metric"><div class="label">Columns</div><div class="value" id="mCols">—</div></div><div class="card metric"><div class="label">Duplicate rows</div><div class="value" id="mDup">—</div></div><div class="card metric"><div class="label">Missing cells</div><div class="value" id="mMissing">—</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="section-title"><h2>Dataset profile</h2></div><div id="profile" class="muted">Upload a CSV to view its profile.</div></div>
+   <div class="card"><div class="section-title"><h2>Suggested data types</h2></div><div id="types" class="muted">Types will be inferred from the uploaded values. Review suggestions before analysis.</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2 style="font-size:16px;margin-top:0">Getting started</h2><ol><li>Upload your original CSV first and keep it unchanged.</li><li>Review column types and inspect the complete records, including Description and Notes fields.</li><li>Run quality checks. Preview automatic rules or edit cells manually.</li><li>Choose a numeric column for statistics and charts.</li><li>Export the cleaned data and a change log when satisfied.</li></ol><div class="note">All calculations update from the current working data. The tool runs locally in your browser; your CSV is not sent to a server.</div></div>
+ </section>
+ <section class="panel" id="records">
+  <div class="card">
+   <div class="section-title"><h2>Search, sort and filter records</h2><span class="muted small" id="recordCount"></span></div>
+   <div class="row" style="margin-bottom:12px"><input class="grow" id="search" placeholder="Search all fields, including full descriptions and notes…"><select id="filterColumn"><option value="">Filter column…</option></select><input id="filterValue" placeholder="Contains value"><select id="sortColumn"><option value="">Sort by…</option></select><select id="sortOrder"><option value="asc">Ascending</option><option value="desc">Descending</option></select><button class="secondary" id="clearFilters">Clear</button></div>
+   <div class="tablewrap"><table id="recordsTable"></table></div><div class="row" style="justify-content:space-between;margin-top:10px"><span class="muted small">Showing up to 500 matching records. Search and filter apply to all rows.</span><div class="actions"><button class="ghost" id="prevPage">Previous</button><span id="pageInfo" class="small muted"></span><button class="ghost" id="nextPage">Next</button></div></div>
+  </div>
+ </section>
+ <section class="panel" id="quality">
+  <div class="grid two">
+   <div class="card"><div class="section-title"><h2>Quality checks</h2><button id="runChecks">Run checks</button></div><div id="qualitySummary" class="muted">Run checks to inspect duplicates, missing values, invalid dates/numbers and conflicting IDs.</div></div>
+   <div class="card"><h2 style="font-size:16px;margin-top:0">Correction rules</h2><p class="small muted">Automatic corrections are limited to safe formatting rules. Review the preview before applying. No missing values or IDs are invented.</p><label class="row"><input type="checkbox" id="trimRule" checked> Trim leading/trailing spaces in text</label><label class="row"><input type="checkbox" id="blankRule"> Convert whitespace-only cells to blank</label><label class="row"><input type="checkbox" id="dedupeRule"> Remove exact duplicate rows (keep first)</label><div style="margin-top:12px"><button id="previewRules" class="secondary">Preview corrections</button> <button id="applyRules" disabled>Apply preview</button></div><div id="preview" class="small muted" style="margin-top:10px"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title"><h2>Manual cell editing</h2><span class="muted small">Edit a value in the Records tab by clicking a cell.</span></div><p class="small muted">Click any data cell in the Records table to edit it. Press Enter or click outside to save; Escape cancels. Edits are recorded in the change log.</p><div id="issueDetails" class="small muted">Run quality checks to see field-level issue counts.</div></div>
+ </section>
+ <section class="panel" id="statistics">
+  <div class="card">
+   <div class="section-title"><h2>Descriptive statistics</h2><span class="muted small">Population standard deviation (divide by N)</span></div>
+   <div class="row"><div class="field"><label>Numeric column</label><select id="statColumn"></select></div><div class="field"><label>Group by (optional)</label><select id="groupColumn"><option value="">No grouping</option></select></div><button id="calcStats">Calculate</button></div>
+   <div id="statsOutput" style="margin-top:14px" class="muted">Choose a numeric column to calculate count, total, mean, median, mode, minimum, maximum, range and population standard deviation.</div>
+  </div>
+ </section>
+ <section class="panel" id="charts">
+  <div class="grid two">
+   <div class="card"><div class="section-title"><h2>Distribution</h2></div><div class="row"><select id="chartColumn"></select><select id="chartType"><option value="hist">Histogram</option><option value="bar">Category frequency</option></select><button id="drawChart">Draw chart</button></div><div class="chartbox"><canvas id="mainChart" width="800" height="300"></canvas></div></div>
+   <div class="card"><div class="section-title"><h2>Outlier analysis · 1.5 × IQR</h2></div><div class="row"><select id="outlierColumn"></select><button id="findOutliers">Calculate fences</button></div><div id="outlierOutput" class="muted" style="margin-top:12px">Select a numeric column. Quartiles use the inclusive method (Q1 and Q3 calculated with linear interpolation at (n−1)p).</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2 style="font-size:16px;margin-top:0">Compare with and without outliers</h2><p class="small muted">The fences are calculated once from the full valid dataset and then held constant for the comparison.</p><div id="comparison" class="muted">Run the outlier calculation to see the comparison.</div></div>
+ </section>
+ <section class="panel" id="export">
+  <div class="grid two">
+   <div class="card"><h2 style="font-size:16px;margin-top:0">Export cleaned data</h2><p class="muted small">Exports the current working records. Exact duplicate rows can be removed using the quality rules.</p><button id="exportCsv">Download cleaned CSV</button></div>
+   <div class="card"><h2 style="font-size:16px;margin-top:0">Export change log</h2><p class="muted small">Includes timestamp, row index, column/action, original and new values, method and reason.</p><button id="exportLog" class="secondary">Download change log CSV</button></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2 style="font-size:16px;margin-top:0">Change history</h2><div class="tablewrap"><table id="logTable"></table></div></div>
+  <div class="warning" style="margin-top:14px">Important: this tool does not overwrite your original CSV. Keep the original file separately. Confirm that any correction is justified by evidence before using the cleaned file in your report.</div>
+ </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let original=[],data=[],headers=[],log=[],preview=null,page=0,pageSize=50,issues=null;
+function parseCSV(text){let rows=[],row=[],v="",q=false;for(let i=0;i<text.length;i++){let c=text[i];if(q){if(c==='"'&&text[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else{if(c==='"')q=true;else if(c===','){row.push(v);v=""}else if(c==='\n'){row.push(v.replace(/\r$/,""));rows.push(row);row=[];v=""}else v+=c}}if(v.length||row.length){row.push(v.replace(/\r$/,""));rows.push(row)}while(rows.length&&rows[rows.length-1].every(x=>x===""))rows.pop();if(!rows.length)return {headers:[],records:[]};let h=rows.shift().map(x=>x.replace(/^\uFEFF/,"").trim());return {headers:h,records:rows.filter(r=>!(r.length===1&&r[0]==="")).map(r=>{let o={};h.forEach((k,i)=>o[k]=r[i]??"");return o})}}
+function csvEscape(x){let s=String(x??"");return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function download(name,content,type="text/csv;charset=utf-8"){let a=document.createElement("a"),u=URL.createObjectURL(new Blob(["\uFEFF"+content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function logChange(row,col,oldv,newv,method,reason){log.push({timestamp:new Date().toISOString(),source_row:row+2,column_or_action:col,original_value:oldv,new_value:newv,method,reason})}
+function setStatus(s){$("status").textContent=s}
+function loadFile(file){let r=new FileReader();r.onload=()=>{let p=parseCSV(r.result);headers=p.headers;original=p.records.map(x=>({...x}));data=p.records.map(x=>({...x}));log=[];preview=null;page=0;refresh();setStatus(`${file.name} · ${data.length.toLocaleString()} rows · ${headers.length} columns`)};r.readAsText(file)}
+$("csvFile").addEventListener("change",e=>{if(e.target.files[0])loadFile(e.target.files[0])});
+$("loadSample").onclick=()=>$("csvFile").click();
+$("reset").onclick=()=>{if(!original.length)return;data=original.map(x=>({...x}));log=[];preview=null;refresh();setStatus("Workspace reset to the originally uploaded data")};
+function inferType(col){let vals=data.map(r=>r[col]).filter(v=>String(v).trim()!=="");if(!vals.length)return "Empty / unknown";let n=vals.filter(v=>v.trim()!==""&&Number.isFinite(Number(v))).length;if(n/vals.length>.85)return "Number";let d=vals.filter(v=>!isNaN(Date.parse(v))&&/[-/]/.test(v)).length;if(d/vals.length>.85)return "Date";let unique=new Set(vals).size;return unique<=Math.min(20,Math.ceil(vals.length*.1))?"Category / text":"Text"}
+function numericCols(){return headers.filter(h=>data.some(r=>r[h]!==""&&Number.isFinite(Number(r[h]))))}
+function fillSelect(id,opts,first){let el=$(id),old=el.value;el.innerHTML="";if(first!==null){let o=document.createElement("option");o.value="";o.textContent=first;el.append(o)}opts.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;el.append(o)});if(opts.includes(old))el.value=old}
+function refresh(){if(!headers.length)return;let dup=countDuplicates(data),missing=data.reduce((n,r)=>n+headers.filter(h=>String(r[h]??"").trim()==="").length,0);$("mRows").textContent=data.length.toLocaleString();$("mCols").textContent=headers.length;$("mDup").textContent=dup;$("mMissing").textContent=missing;
+$("profile").innerHTML=`<p><b>${data.length.toLocaleString()}</b> records and <b>${headers.length}</b> fields.</p><p>Numeric-like columns: ${numericCols().map(esc).join(", ")||"None detected"}.</p><p>Blank cells: ${missing.toLocaleString()} · Exact duplicate rows: ${dup.toLocaleString()}.</p>`;
+$("types").innerHTML="<table><tr><th>Column</th><th>Suggested type</th></tr>"+headers.map(h=>`<tr><td>${esc(h)}</td><td><span class=\"pill\">${inferType(h)}</span></td></tr>`).join("")+"</table>";
+fillSelect("filterColumn",headers,"Filter column…");fillSelect("sortColumn",headers,"Sort by…");fillSelect("statColumn",numericCols(),null);fillSelect("chartColumn",numericCols().concat(headers.filter(h=>!numericCols().includes(h))),null);fillSelect("outlierColumn",numericCols(),null);fillSelect("groupColumn",headers,"No grouping");
+renderRecords();renderLog();$("recordCount").textContent=`${data.length.toLocaleString()} total records`;if(issues)runChecks()}
+function countDuplicates(rows){let s=new Set(),n=0;rows.forEach(r=>{let k=JSON.stringify(headers.map(h=>r[h]??""));if(s.has(k))n++;else s.add(k)});return n}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function filtered(){let q=$("search").value.toLowerCase(),fc=$("filterColumn").value,fv=$("filterValue").value.toLowerCase(),sc=$("sortColumn").value,order=$("sortOrder").value;let arr=data.map((r,i)=>({r,i})).filter(x=>(!q||headers.some(h=>String(x.r[h]??"").toLowerCase().includes(q)))&&(!fc||String(x.r[fc]??"").toLowerCase().includes(fv)));if(sc)arr.sort((a,b)=>{let x=a.r[sc]??"",y=b.r[sc]??"",nx=Number(x),ny=Number(y),cmp=x!==""&&y!==""&&Number.isFinite(nx)&&Number.isFinite(ny)?nx-ny:String(x).localeCompare(String(y),undefined,{numeric:true});return order==="asc"?cmp:-cmp});return arr}
+function renderRecords(){if(!headers.length)return;let arr=filtered(),pages=Math.max(1,Math.ceil(arr.length/pageSize));page=Math.min(page,pages-1);let shown=arr.slice(page*pageSize,(page+1)*pageSize);$("recordsTable").innerHTML="<thead><tr><th>#</th>"+headers.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr></thead><tbody>"+shown.map(x=>`<tr><td>${x.i+1}</td>${headers.map(h=>`<td class="${/description|notes/i.test(h)?"long":""}" data-row="${x.i}" data-col="${esc(h)}" title="Click to edit">${esc(x.r[h])}</td>`).join("")}</tr>`).join("")+"</tbody>";$("pageInfo").textContent=`Page ${page+1} / ${pages}`;$("prevPage").disabled=page===0;$("nextPage").disabled=page>=pages-1;
+$("recordsTable").querySelectorAll("td[data-row]").forEach(td=>td.ondblclick=()=>editCell(td))}
+function editCell(td){let i=Number(td.dataset.row),col=td.dataset.col,old=data[i][col]??"",v=prompt(`Edit ${col} (row ${i+1})`,old);if(v===null||v===old)return;data[i][col]=v;logChange(i,col,old,v,"Manual edit","User-entered correction; verify against source evidence.");refresh()}
+["search","filterValue","filterColumn","sortColumn","sortOrder"].forEach(id=>$(id).addEventListener(id==="search"||id==="filterValue"?"input":"change",()=>{page=0;renderRecords()}));
+$("clearFilters").onclick=()=>{$("search").value=$("filterValue").value=$("filterColumn").value=$("sortColumn").value="";renderRecords()};
+$("prevPage").onclick=()=>{page--;renderRecords()};$("nextPage").onclick=()=>{page++;renderRecords()};
+function runChecks(){if(!headers.length)return;let dup=countDuplicates(data),miss={},badNum={},badDate={},idCols=headers.filter(h=>/id$/i.test(h)||/transaction.?id/i.test(h));headers.forEach(h=>{miss[h]=data.filter(r=>String(r[h]??"").trim()==="").length;if(/amount|quantity|count|cost|price|total|value/i.test(h))badNum[h]=data.filter(r=>String(r[h]??"").trim()!==""&&!Number.isFinite(Number(r[h]))).length;if(/date/i.test(h))badDate[h]=data.filter(r=>String(r[h]??"").trim()!==""&&isNaN(Date.parse(r[h]))).length});let conflicts={};idCols.forEach(h=>{let m=new Map();data.forEach((r,i)=>{let v=String(r[h]??"").trim();if(v){if(!m.has(v))m.set(v,[]);m.get(v).push(i+1)}});conflicts[h]=[...m].filter(([k,v])=>v.length>1)});issues={dup,miss,badNum,badDate,conflicts};$("qualitySummary").innerHTML=`<p><b>${dup}</b> exact duplicate rows beyond first occurrences.</p><p><b>${Object.values(miss).reduce((a,b)=>a+b,0)}</b> blank cells across ${headers.length} fields.</p><p><b>${Object.values(badNum).reduce((a,b)=>a+b,0)}</b> invalid numeric-looking values; <b>${Object.values(badDate).reduce((a,b)=>a+b,0)}</b> invalid date-looking values.</p><p><b>${Object.values(conflicts).reduce((a,b)=>a+b.length,0)}</b> repeated identifier values across ID-like fields (review whether these are true conflicts).</p>`;$("issueDetails").innerHTML="<table><tr><th>Field</th><th>Blank</th><th>Invalid numeric</th><th>Invalid date</th><th>Repeated IDs</th></tr>"+headers.map(h=>`<tr><td>${esc(h)}</td><td>${miss[h]}</td><td>${badNum[h]||0}</td><td>${badDate[h]||0}</td><td>${(conflicts[h]||[]).length}</td></tr>`).join("")+"</table>"+Object.entries(conflicts).filter(([h,a])=>a.length).map(([h,a])=>`<p><b>${esc(h)}</b>: ${a.slice(0,10).map(([v,ix])=>`${esc(v)} (rows ${ix.join(", ")})`).join("; ")}</p>`).join("")}
+$("runChecks").onclick=runChecks;
+$("previewRules").onclick=()=>{if(!headers.length)return;let rows=data.map(r=>({...r})),changes=[];rows.forEach((r,i)=>headers.forEach(h=>{let old=r[h]??"",nv=old;if($("trimRule").checked&&typeof nv==="string")nv=nv.trim();if($("blankRule").checked&&typeof nv==="string"&&nv.trim()==="")nv="";if(nv!==old){changes.push({i,h,old,nv,method:"Automatic formatting",reason:$("trimRule").checked?"Trimmed surrounding whitespace":"Converted whitespace-only cell to blank"});r[h]=nv}}));let removed=[];if($("dedupeRule").checked){let seen=new Set();rows=rows.filter((r,i)=>{let k=JSON.stringify(headers.map(h=>r[h]));if(seen.has(k)){removed.push({i});return false}seen.add(k);return true})}preview={rows,changes,removed};$("preview").innerHTML=`Preview: ${changes.length} cell formatting changes and ${removed.length} exact duplicate rows to remove. ${changes.slice(0,5).map(c=>`<br>Row ${c.i+1}, ${esc(c.h)}: “${esc(c.old)}” → “${esc(c.nv)}”`).join("")}${removed.slice(0,5).map(x=>`<br>Remove duplicate at working row ${x.i+1}`).join("")}`;$("applyRules").disabled=!(changes.length||removed.length)};
+$("applyRules").onclick=()=>{if(!preview)return;preview.changes.forEach(c=>{data[c.i][c.h]=c.nv;logChange(c.i,c.h,c.old,c.nv,c.method,c.reason)});preview.removed.forEach(x=>logChange(x.i,"Entire row",JSON.stringify(data[x.i]),"(removed)","Automatic: exact-row deduplication","Exact duplicate of an earlier row; first occurrence retained."));data=preview.rows;preview=null;$("applyRules").disabled=true;$("preview").textContent="Preview applied. All changes are recorded in the change log.";refresh();setStatus("Corrections applied to working copy; original remains unchanged")};
+function nums(col,rows=data){return rows.map(r=>r[col]).filter(v=>String(v??"").trim()!==""&&Number.isFinite(Number(v))).map(Number)}
+function quantileInc(a,p){if(!a.length)return NaN;let s=[...a].sort((x,y)=>x-y),pos=(s.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return s[lo]+(s[hi]-s[lo])*(pos-lo)}
+function median(a){return quantileInc(a,.5)}
+function mode(a){if(!a.length)return "—";let m=new Map();a.forEach(x=>m.set(x,(m.get(x)||0)+1));let max=Math.max(...m.values()),wins=[...m].filter(x=>x[1]===max).map(x=>x[0]);return max===1?"No repeated mode":wins.join(", ")}
+function stats(a){if(!a.length)return null;let sum=a.reduce((x,y)=>x+y,0),mean=sum/a.length,variance=a.reduce((x,y)=>x+(y-mean)**2,0)/a.length;return {count:a.length,total:sum,mean,median:median(a),mode:mode(a),min:Math.min(...a),max:Math.max(...a),range:Math.max(...a)-Math.min(...a),sd:Math.sqrt(variance)}}
+function fmt(v){return typeof v==="number"?v.toLocaleString(undefined,{maximumFractionDigits:4}):v}
+$("calcStats").onclick=()=>{let col=$("statColumn").value,g=$("groupColumn").value,a=nums(col);if(!col)return;let groups={};if(g){data.forEach(r=>{let k=r[g]||"(blank)";(groups[k]??=[]).push(r)})}let render=(label,x)=>{let s=stats(x);return s?`<h3>${esc(label)}</h3><table class="stat-table">${Object.entries(s).map(([k,v])=>`<tr><td>${k==="sd"?"Population standard deviation":k[0].toUpperCase()+k.slice(1)}</td><td>${fmt(v)}</td></tr>`).join("")}</table>`:`<p>No valid numeric values.</p>`};$("statsOutput").innerHTML=render(g?"Overall · "+col:col,a)+(g?Object.entries(groups).map(([k,rs])=>render(k,nums(col,rs))).join(""):"")};
+function drawBars(canvas,labels,values,title){let c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);c.fillStyle="#334155";c.font="bold 16px Arial";c.fillText(title,20,24);let left=48,top=48,bottom=h-48,right=w-20,max=Math.max(1,...values),bw=(right-left)/Math.max(1,values.length)*.68;c.strokeStyle="#cbd5e1";c.beginPath();c.moveTo(left,top);c.lineTo(left,bottom);c.lineTo(right,bottom);c.stroke();values.forEach((v,i)=>{let x=left+(i+.5)*(right-left)/values.length,y=bottom-(v/max)*(bottom-top);c.fillStyle="#3478d4";c.fillRect(x-bw/2,y,bw,bottom-y);c.fillStyle="#475569";c.font="11px Arial";c.textAlign="center";c.fillText(String(v),x,y-5);let lab=String(labels[i]);c.save();c.translate(x,bottom+8);c.rotate(-.35);c.fillText(lab.slice(0,18),0,0);c.restore()})}
+$("drawChart").onclick=()=>{let col=$("chartColumn").value,type=$("chartType").value;if(!col)return;let a=data.map(r=>r[col]).filter(x=>String(x??"").trim()!=="");if(type==="bar"){let m=new Map();a.forEach(x=>m.set(x,(m.get(x)||0)+1));let e=[...m].sort((x,y)=>y[1]-x[1]).slice(0,15);drawBars($("mainChart"),e.map(x=>x[0]),e.map(x=>x[1]),`Frequency · ${col} (top 15)`)}else{let v=a.map(Number).filter(Number.isFinite);if(!v.length){alert("This column has no numeric values.");return}let min=Math.min(...v),max=Math.max(...v),bins=Math.min(15,Math.max(5,Math.ceil(Math.sqrt(v.length)))),width=(max-min||1)/bins,counts=Array(bins).fill(0);v.forEach(x=>counts[Math.min(bins-1,Math.floor((x-min)/width))]++);drawBars($("mainChart"),counts.map((_,i)=>`${(min+i*width).toFixed(1)}–${(min+(i+1)*width).toFixed(1)}`),counts,`Histogram · ${col}`)}};
+$("findOutliers").onclick=()=>{let col=$("outlierColumn").value,a=nums(col);if(!col||!a.length)return;let q1=quantileInc(a,.25),q3=quantileInc(a,.75),iqr=q3-q1,lo=q1-1.5*iqr,hi=q3+1.5*iqr,out=a.filter(x=>x<lo||x>hi),inside=a.filter(x=>x>=lo&&x<=hi),s1=stats(a),s2=stats(inside);$("outlierOutput").innerHTML=`<p>Valid values: <b>${a.length}</b></p><p>Q1: <b>${fmt(q1)}</b> · Q3: <b>${fmt(q3)}</b> · IQR: <b>${fmt(iqr)}</b></p><p>Lower fence: <b>${fmt(lo)}</b> · Upper fence: <b>${fmt(hi)}</b></p><p>Flagged outliers: <b>${out.length}</b></p><p class="small muted">Quartiles use inclusive linear interpolation at (n−1)p. Fences are based on all valid values.</p>`;$("comparison").innerHTML=`<table><tr><th>Statistic</th><th>All valid values (n=${s1.count})</th><th>Within same fences (n=${s2.count})</th></tr>${["mean","median","min","max","range","sd"].map(k=>`<tr><td>${k==="sd"?"Population standard deviation":k[0].toUpperCase()+k.slice(1)}</td><td>${fmt(s1[k])}</td><td>${fmt(s2[k])}</td></tr>`).join("")}</table><p class="small muted">The second column excludes values outside the original full-data fences; the fences are not recalculated.</p>`};
+function renderLog(){$("logTable").innerHTML="<thead><tr><th>Timestamp</th><th>Source row</th><th>Column/action</th><th>Original value</th><th>New value</th><th>Method</th><th>Reason</th></tr></thead><tbody>"+log.map(x=>`<tr>${["timestamp","source_row","column_or_action","original_value","new_value","method","reason"].map(k=>`<td class="${k==="reason"||k==="original_value"?"long":""}">${esc(x[k])}</td>`).join("")}</tr>`).join("")+"</tbody>"}
+$("exportCsv").onclick=()=>{if(!headers.length)return;download("Resource_Allocation_Records_cleaned.csv",[headers.map(csvEscape).join(","),...data.map(r=>headers.map(h=>csvEscape(r[h])).join(","))].join("\r\n"))};
+$("exportLog").onclick=()=>{let h=["timestamp","source_row","column_or_action","original_value","new_value","method","reason"];download("Resource_Allocation_Records_change_log.csv",[h.join(","),...log.map(r=>h.map(k=>csvEscape(r[k])).join(","))].join("\r\n"))};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+</script>
+</body></html>
