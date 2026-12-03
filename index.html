@@ -1,18 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jibesh Thapa | Student Portfolio</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, Helvetica, sans-serif;
       background: #f5f7fb;
       color: #202735;
       line-height: 1.6;
     }
+
     nav {
       position: sticky;
       top: 0;
@@ -25,14 +36,22 @@
       align-items: center;
       backdrop-filter: blur(8px);
     }
-    .logo { font-weight: 700; font-size: 20px; }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+    }
+
     nav a {
       text-decoration: none;
       color: #4b5563;
       margin-left: 22px;
       font-size: 14px;
     }
-    nav a:hover { color: #2563eb; }
+
+    nav a:hover {
+      color: #2563eb;
+    }
 
     .hero {
       min-height: 78vh;
@@ -41,7 +60,11 @@
       align-items: center;
       background: linear-gradient(135deg, #eef4ff, #ffffff);
     }
-    .hero-content { max-width: 760px; }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
     .tag {
       display: inline-block;
       background: #dbeafe;
@@ -51,18 +74,24 @@
       font-size: 13px;
       margin-bottom: 18px;
     }
+
     h1 {
       font-size: clamp(42px, 7vw, 72px);
       line-height: 1.05;
       margin-bottom: 18px;
     }
-    h1 span { color: #2563eb; }
+
+    h1 span {
+      color: #2563eb;
+    }
+
     .hero p {
       max-width: 650px;
       color: #5b6472;
       font-size: 18px;
       margin-bottom: 28px;
     }
+
     .buttons a {
       display: inline-block;
       text-decoration: none;
@@ -72,18 +101,38 @@
       font-weight: 600;
       font-size: 14px;
     }
-    .primary { background: #2563eb; color: white; }
-    .secondary { background: white; color: #2563eb; border: 1px solid #cbd5e1; }
 
-    section { padding: 75px 7%; }
-    .section-title { font-size: 30px; margin-bottom: 10px; }
-    .section-subtitle { color: #697386; margin-bottom: 30px; }
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .secondary {
+      background: white;
+      color: #2563eb;
+      border: 1px solid #cbd5e1;
+    }
+
+    section {
+      padding: 75px 7%;
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: #697386;
+      margin-bottom: 30px;
+    }
 
     .about-grid, .cards {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 22px;
     }
+
     .card {
       background: white;
       border: 1px solid #e7eaf0;
@@ -91,26 +140,41 @@
       padding: 25px;
       box-shadow: 0 5px 20px rgba(30, 41, 59, .04);
     }
-    .card h3 { margin-bottom: 10px; }
-    .card p { color: #626b79; }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #626b79;
+    }
+
     .info {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 13px;
       margin-top: 20px;
     }
+
     .info div {
       background: #f8fafc;
       padding: 13px;
       border-radius: 9px;
     }
-    .info strong { display: block; font-size: 12px; color: #7b8492; margin-bottom: 2px; }
+
+    .info strong {
+      display: block;
+      font-size: 12px;
+      color: #7b8492;
+      margin-bottom: 2px;
+    }
 
     .skills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
+
     .skill {
       background: #eef2ff;
       color: #334155;
@@ -122,14 +186,33 @@
     .project {
       border-left: 4px solid #2563eb;
     }
-    .project small { color: #7b8492; }
+
+    .project small {
+      color: #7b8492;
+    }
+
+    .project a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .project a:hover {
+      text-decoration: underline;
+    }
 
     .contact {
       text-align: center;
       background: #111827;
       color: white;
     }
-    .contact p { color: #cbd5e1; max-width: 600px; margin: 10px auto 25px; }
+
+    .contact p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 10px auto 25px;
+    }
+
     footer {
       text-align: center;
       padding: 20px;
@@ -139,41 +222,69 @@
     }
 
     @media (max-width: 700px) {
-      nav { padding: 13px 5%; }
-      nav .links { display: none; }
-      .hero { padding: 70px 6%; min-height: 70vh; }
-      section { padding: 55px 6%; }
-      .about-grid, .cards { grid-template-columns: 1fr; }
-      .info { grid-template-columns: 1fr; }
-      .hero p { font-size: 16px; }
+      nav {
+        padding: 13px 5%;
+      }
+
+      nav .links {
+        display: none;
+      }
+
+      .hero {
+        padding: 70px 6%;
+        min-height: 70vh;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .about-grid, .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .info {
+        grid-template-columns: 1fr;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
+
 <body>
 
+  <!-- NAVIGATION -->
   <nav>
     <div class="logo">Jibesh Thapa</div>
+
     <div class="links">
       <a href="#about">About</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#interests">Interests</a>
       <a href="#contact">Contact</a>
-          <a href="./bleach_soul_trail_final.html.html" target="_blank">My Game</a>
-    <a href="https://docs.google.com/document/d/1SvqO9PJD5F3vUkx2OP3dRQwn_9QezDTuTqt_oBEOMy8/edit?usp=drive_link" target="_blank">Week   6 Document</a>
+      <a href="./bleach_soul_trail_final.html.html" target="_blank">My Game</a>
+      <a href="https://docs.google.com/document/d/1SvqO9PJD5F3vUkx2OP3dRQwn_9QezDTuTqt_oBEOMy8/edit?usp=drive_link" target="_blank">Week 6 Document</a>
       <a href="#data-detectives">Data Detectives</a>
     </div>
   </nav>
 
+  <!-- HERO -->
   <header class="hero">
     <div class="hero-content">
       <div class="tag">Student Portfolio</div>
+
       <h1>Hello, I'm <span>Jibesh.</span></h1>
+
       <p>
         I am an Integrated Business Management student at Dong-A University.
         This portfolio introduces my academic background, interests, and the
         skills I am developing during my university life.
       </p>
+
       <div class="buttons">
         <a class="primary" href="#about">View Portfolio</a>
         <a class="secondary" href="#contact">Contact Me</a>
@@ -181,11 +292,13 @@
     </div>
   </header>
 
+  <!-- ABOUT -->
   <section id="about">
     <h2 class="section-title">About Me</h2>
     <p class="section-subtitle">A little introduction about me.</p>
 
     <div class="about-grid">
+
       <div class="card">
         <h3>Who I Am</h3>
         <p>
@@ -198,6 +311,7 @@
 
       <div class="card">
         <h3>Student Information</h3>
+
         <div class="info">
           <div><strong>Name</strong>Jibesh Thapa</div>
           <div><strong>Student ID</strong>2622777</div>
@@ -207,14 +321,17 @@
           <div><strong>Current City</strong>Busan, South Korea</div>
         </div>
       </div>
+
     </div>
   </section>
 
+  <!-- EDUCATION -->
   <section id="education">
     <h2 class="section-title">Education</h2>
     <p class="section-subtitle">My academic background and current studies.</p>
 
     <div class="cards">
+
       <div class="card">
         <h3>Dong-A University</h3>
         <small>Busan, South Korea · Current</small>
@@ -233,9 +350,11 @@
           university studies in South Korea.
         </p>
       </div>
+
     </div>
   </section>
 
+  <!-- SKILLS -->
   <section id="skills">
     <h2 class="section-title">Skills I'm Developing</h2>
     <p class="section-subtitle">Some areas I am working on as a student.</p>
@@ -255,11 +374,13 @@
     </div>
   </section>
 
+  <!-- INTERESTS -->
   <section id="interests">
     <h2 class="section-title">My Interests</h2>
     <p class="section-subtitle">Things I enjoy outside my studies.</p>
 
     <div class="cards">
+
       <div class="card">
         <h3>🎬 Watching Movies</h3>
         <p>
@@ -275,46 +396,90 @@
           some free time and connecting with friends through them.
         </p>
       </div>
+
     </div>
   </section>
-   <section id="data-detectives">
+
+  <!-- DATA DETECTIVES PROJECTS -->
+  <section id="data-detectives">
+
     <h2 class="section-title">Data Detectives Project</h2>
-    <p class="section-subtitle">My data analysis tool and assignment files.</p>
+
+    <p class="section-subtitle">
+      My data analysis projects, interactive tools, and assignment work.
+    </p>
 
     <div class="cards">
+
+      <!-- ORIGINAL DATA DETECTIVES TOOL -->
       <div class="card project">
         <h3>Data Detectives Tool</h3>
-        <small>HTML analysis tool</small>
+        <small>DD Assignment 1 · HTML Analysis Tool</small>
+
         <p style="margin-top:10px;">
           A tool for loading CSV files, cleaning data, and calculating statistics.
         </p>
+
         <p style="margin-top:12px;">
-          <a href="./data_detectives_analysis_tool.html" target="_blank">Open the tool</a>
+          <a href="./data_detectives_analysis_tool.html" target="_blank" rel="noopener noreferrer">
+            Open Data Detectives Tool →
+          </a>
         </p>
       </div>
 
+      <!-- ASSIGNMENT FILES -->
       <div class="card project">
         <h3>Assignment Files</h3>
-        <small>Google Drive folder</small>
+        <small>Google Drive Folder</small>
+
         <p style="margin-top:10px;">
           Report, original CSV, cleaned CSV, change log, and documentation.
         </p>
+
         <p style="margin-top:12px;">
-          <a href="https://drive.google.com/drive/folders/1x0ekeA-BZygVxSnM3pZHdC3JcFBhBmM3?usp=drive_link" target="_blank">Open the Drive folder</a>
+          <a href="https://drive.google.com/drive/folders/1x0ekeA-BZygVxSnM3pZHdC3JcFBhBmM3?usp=drive_link"
+             target="_blank" rel="noopener noreferrer">
+            Open the Drive Folder →
+          </a>
         </p>
       </div>
+
+      <!-- NEW DD ASSIGNMENT 3 CIPHER TOOL -->
+      <div class="card project">
+        <h3>DD Assignment 3 – Cipher Analysis</h3>
+        <small>HTML Encryption and Decryption Tool</small>
+
+        <p style="margin-top:10px;">
+          An interactive cipher analysis tool developed to encrypt and
+          decrypt communication messages using Vigenère, AES-256-GCM,
+          and Caesar ciphers. It supports CSV and TXT uploads,
+          message processing, and frequency analysis.
+        </p>
+
+        <p style="margin-top:12px;">
+          <a href="./DD3_Cipher_Analysis_Tool.html"
+             target="_blank" rel="noopener noreferrer">
+            Open Cipher Analysis Tool →
+          </a>
+        </p>
+      </div>
+
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section class="contact" id="contact">
     <h2 class="section-title">Let's Connect</h2>
+
     <p>
       Thank you for visiting my student portfolio. I am always interested in
       learning new things, meeting new people, and improving my skills.
     </p>
+
     <a class="secondary" href="mailto:your-email@example.com">Email Me</a>
   </section>
 
+  <!-- FOOTER -->
   <footer>
     © 2026 Jibesh Thapa · Student Portfolio
   </footer>
